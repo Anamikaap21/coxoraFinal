@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cx-gold: #b68a42;
+  --cx-champagne: #dcc18b;
+  --cx-bronze: #795426;
+  --cx-ivory: #faf7f0;
+  --cx-beige: #f0e8dc;
+  --cx-charcoal: #292520;
+  --cx-muted: #81766a;
+  --cx-white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    background-color: var(--cx-ivory);
+    color: var(--cx-charcoal);
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#A57A35] via-[#B68A42] to-[#C8A15A] px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-gold transition-all duration-300 hover:from-[#8C6527] hover:via-[#9F7634] hover:to-[#B68A42] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-md border border-gold/75 bg-transparent
+    px-5 py-2.5 text-sm font-semibold tracking-wide
+    transition-all duration-300 hover:border-gold
+    hover:bg-gold hover:text-white focus:outline-none
+    focus-visible:ring-2 focus-visible:ring-gold
+    focus-visible:ring-offset-2 disabled:cursor-not-allowed
+    disabled:opacity-60;
+
+    color: #795426;
+  }
+
+  .btn-outline-gold:hover {
+    color: #ffffff;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-charcoal px-5 py-2.5 text-sm font-semibold tracking-wide text-ivory transition-all duration-300 hover:bg-charcoal-soft hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input-luxury {
+    @apply w-full rounded-md border border-[#E2D6C2] bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-mutedbrown/70 transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+  .label-luxury {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-mutedbrown;
+  }
+  .card-luxury {
+    @apply rounded-xl border border-[#E8DEC8] bg-white shadow-soft transition-all duration-300 hover:border-gold/45 hover:shadow-luxury;
+  }
+  .badge-gold {
+    @apply inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-bronze;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze;
+  }
+  .nav-underline {
+    @apply relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-gradient-to-r after:from-gold after:to-gold-light after:transition-transform after:duration-300 hover:after:scale-x-100;
+  }
+  .nav-underline-active {
+    @apply after:scale-x-100 text-bronze;
+  }
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(182, 138, 66, 0.55),
+    transparent
+  );
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #dcc18b;
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none" role="img" aria-label="Coxora Estate Logo">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCC18B" />
+      <stop offset="50%" stop-color="#B68A42" />
+      <stop offset="100%" stop-color="#936D2F" />
+    </linearGradient>
+  </defs>
+  <!-- Luxury Architectural Emblem -->
+  <g transform="translate(10, 12)">
+    <rect x="4" y="4" width="76" height="76" rx="10" stroke="url(#goldGrad)" stroke-width="2.2" fill="none" />
+    <path d="M22 64V36L35 26V64" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linejoin="round" fill="none" />
+    <path d="M35 64V18L51 12V64" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+    <path d="M51 64V30L64 38V64" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linejoin="round" fill="none" />
+    <line x1="16" y1="64" x2="68" y2="64" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="41" y1="28" x2="45" y2="28" stroke="url(#goldGrad)" stroke-width="1.8" />
+    <line x1="41" y1="36" x2="45" y2="36" stroke="url(#goldGrad)" stroke-width="1.8" />
+    <line x1="41" y1="44" x2="45" y2="44" stroke="url(#goldGrad)" stroke-width="1.8" />
+    <line x1="41" y1="52" x2="45" y2="52" stroke="url(#goldGrad)" stroke-width="1.8" />
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="106" y="54" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="700" letter-spacing="4" fill="url(#goldGrad)">COXORA</text>
+  <line x1="108" y1="64" x2="328" y2="64" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7" />
+  <text x="108" y="83" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="7.5" fill="#B68A42">ESTATE</text>
+</svg>
