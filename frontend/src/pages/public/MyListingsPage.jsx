@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Building2, Plus, Edit3, RotateCcw, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { publicApi } from '../../services/api';
-import { formatINR, getCoverImage, getApiError } from '../../utils/formatters';
+import { formatINR, getCoverImage, getApiError, handleMediaError } from '../../utils/formatters';
 import { PageLoader, EmptyState, StatusBadge, ConfirmModal } from '../../components/common/UI';
 
 export default function MyListingsPage() {
@@ -71,7 +71,12 @@ export default function MyListingsPage() {
         <div className="space-y-4">
           {listings.map((p) => (
             <div key={p._id} className="card-luxury flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-              <img src={getCoverImage(p)} alt="" className="h-28 w-full rounded-xl object-cover sm:w-40" />
+              <img
+                src={getCoverImage(p)}
+                alt=""
+                onError={handleMediaError}
+                className="h-28 w-full rounded-xl object-cover sm:w-40"
+              />
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge status={p.approvalStatus} />

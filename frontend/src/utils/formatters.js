@@ -2,6 +2,7 @@ const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/
   /\/api\/?$/,
   ''
 );
+const MEDIA_FALLBACK_ORIGIN = import.meta.env.DEV ? 'https://coxoraestate.com' : '';
 
 export const formatINR = (amount, purpose = '') => {
   const num = Number(amount);
@@ -60,6 +61,25 @@ export const resolveMediaUrl = (url) => {
   if (/^https?:\/\//i.test(url)) return url;
   if (url.startsWith('/uploads/')) return `${API_ORIGIN}${url}`;
   return url;
+};
+
+export const handleMediaError = (event) => {
+  const image = event.currentTarget;
+  if (!MEDIA_FALLBACK_ORIGIN) return;
+
+  const failedUrl = new URL(image.src);
+  if (!failedUrl.pathname.startsWith('/uploads/')) return;
+
+  const fallbackUrl = new URL(`${failedUrl.pathname}${failedUrl.search}`, MEDIA_FALLBACK_ORIGIN);
+  if (
+    failedUrl.origin === fallbackUrl.origin ||
+    image.dataset.mediaFallbackFor === failedUrl.href
+  ) {
+    return;
+  }
+
+  image.dataset.mediaFallbackFor = failedUrl.href;
+  image.src = fallbackUrl.href;
 };
 
 export const getCoverImage = (property, useThumb = true) => {

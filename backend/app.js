@@ -16,6 +16,7 @@ const propertyRoutes = require('./routes/propertyRoutes');
 const { enquiryRouter, siteVisitRouter, favouriteRouter } = require('./routes/engagementRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const sitemapController = require('./controllers/sitemapController');
 
 ensureUploadDirs();
 
@@ -36,7 +37,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      if (!env.IS_PROD && /^http:\/\/localhost:\d+$/.test(origin)) {
+      if (!env.IS_PROD && /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -78,6 +79,8 @@ app.get('/api/health', (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.get('/api/sitemap.xml', sitemapController);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);

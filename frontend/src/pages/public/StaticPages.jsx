@@ -4,11 +4,19 @@ import { ShieldCheck, CheckCircle2, Phone, Clock, Building2 } from 'lucide-react
 import toast from 'react-hot-toast';
 import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import { usePageSEO } from '../../components/common/SEOHead';
 import { getApiError } from '../../utils/formatters';
 import WhatsAppIcon from '../../components/common/WhatsAppIcon';
 import { OFFICIAL_CONTACTS, WORKING_HOURS, AVAILABILITY_MESSAGE } from '../../config/contact';
 
 export function SellPage() {
+  usePageSEO({
+    title: 'Sell or List Property in Noida | Coxora Estate',
+    description:
+      'Sell or list your home, plot or commercial property in Noida with owner verification, listing moderation and enquiry coordination from Coxora Estate.',
+    path: '/sell',
+  });
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="overflow-hidden rounded-3xl bg-[#1E1E1E] px-6 py-16 text-center text-white sm:px-14">
@@ -16,7 +24,7 @@ export function SellPage() {
           Sell or Lease With Confidence
         </span>
         <h1 className="mt-5 font-serif text-3xl font-bold sm:text-5xl">
-          Showcase Your Property to Discerning Buyers
+          Sell or List Your Property in Noida
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
           Register as a verified property owner, builder, or agent. Once approved by the Coxora Estate team, submit your listings with full photography and ownership verification.
@@ -51,6 +59,13 @@ export function SellPage() {
 export function AboutPage() {
   const { content } = useSite();
   const about = content?.about || {};
+  usePageSEO({
+    title: 'About Coxora Estate | Property in Noida',
+    description:
+      'Learn how Coxora Estate connects buyers, tenants and property owners through curated listings, owner verification and real estate advisory in Noida.',
+    path: '/about',
+  });
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">About Coxora Estate</p>
@@ -101,6 +116,13 @@ export function AboutPage() {
 
 export function ContactPage() {
   const { content, categories } = useSite();
+  usePageSEO({
+    title: 'Contact Coxora Estate | Noida Property Enquiries',
+    description:
+      'Contact Coxora Estate about buying, renting or listing property in Noida. Call, WhatsApp or send a property enquiry to our advisory desk.',
+    path: '/contact',
+  });
+
   const [form, setForm] = useState({
     fullName: '',
     mobile: '',
@@ -253,6 +275,12 @@ export function ContactPage() {
 }
 
 export function PrivacyPolicyPage() {
+  usePageSEO({
+    title: 'Privacy Policy | Coxora Estate',
+    description: 'Read how Coxora Estate protects contact details and private owner verification documents.',
+    path: '/privacy-policy',
+  });
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
       <h1 className="font-serif text-3xl font-bold text-charcoal">Privacy Policy</h1>
@@ -265,6 +293,12 @@ export function PrivacyPolicyPage() {
 }
 
 export function TermsPage() {
+  usePageSEO({
+    title: 'Terms and Conditions | Coxora Estate',
+    description: 'Review the terms for property listings, owner verification and enquiries on Coxora Estate.',
+    path: '/terms-and-conditions',
+  });
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
       <h1 className="font-serif text-3xl font-bold text-charcoal">Terms & Conditions</h1>
@@ -277,6 +311,13 @@ export function TermsPage() {
 }
 
 export function UnauthorizedPage() {
+  usePageSEO({
+    title: 'Access Denied | Coxora Estate',
+    description: 'You do not have permission to view this Coxora Estate page.',
+    path: '/unauthorized',
+    robots: 'noindex,follow',
+  });
+
   return (
     <div className="mx-auto max-w-lg px-4 py-24 text-center">
       <h1 className="font-serif text-4xl font-bold text-charcoal">403 — Access Denied</h1>
@@ -287,6 +328,13 @@ export function UnauthorizedPage() {
 }
 
 export function NotFoundPage() {
+  usePageSEO({
+    title: 'Page Not Found | Coxora Estate',
+    description: 'The Coxora Estate page you requested could not be found.',
+    path: window.location.pathname,
+    robots: 'noindex,follow',
+  });
+
   return (
     <div className="mx-auto max-w-lg px-4 py-24 text-center">
       <p className="font-serif text-6xl font-bold text-gold">404</p>

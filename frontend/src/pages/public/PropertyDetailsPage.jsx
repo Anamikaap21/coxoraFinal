@@ -30,8 +30,15 @@ import {
 import toast from 'react-hot-toast';
 import { publicApi } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
-import { formatINR, formatFullINR, resolveMediaUrl, getApiError } from '../../utils/formatters';
+import {
+  formatINR,
+  formatFullINR,
+  resolveMediaUrl,
+  getApiError,
+  handleMediaError,
+} from '../../utils/formatters';
 import { PageLoader, Modal, StatusBadge } from '../../components/common/UI';
+import { usePageSEO } from '../../components/common/SEOHead';
 import WhatsAppIcon from '../../components/common/WhatsAppIcon';
 import { OFFICIAL_CONTACTS } from '../../config/contact';
 import PropertyCard from '../../components/properties/PropertyCard';
@@ -73,6 +80,83 @@ export default function PropertyDetailsPage() {
     preferredContactMethod: 'Phone Call',
     preferredDate: '',
     preferredTime: '11:00 AM',
+  });
+  const propertyLocation = [
+    property?.location?.locality,
+    property?.location?.city,
+    property?.location?.state,
+  ].filter(Boolean).join(', ');
+  const transactionLabel = property?.listingPurpose === 'For Rent'
+    ? 'for rent'
+    : property?.listingPurpose === 'For Lease'
+    ? 'for lease'
+    : property?.listingPurpose === 'For Sale'
+    ? 'for sale'
+    : 'property listing';
+  const sectorFromLocality = property?.location?.locality?.match(/\bSector\s+\d+[A-Za-z]?\b/i)?.[0];
+  const sectorFromTitle = property?.title?.match(/\bSector\s+\d+[A-Za-z]?(?:,\s*[A-Z][A-Za-z]+)?/i)?.[0];
+  const seoLocation = property
+    ? sectorFromLocality && property.location?.city
+      ? `${sectorFromLocality}, ${property.location.city}`
+      : [property.location?.locality, property.location?.city].filter(Boolean).join(', ') ||
+        sectorFromTitle ||
+        ''
+    : '';
+  const propertyType =
+    property?.title?.match(/\b(flat|apartment|plot|villa|house|office|shop|land)\b/i)?.[0] ||
+    (property?.category?.name?.toLowerCase().includes('apartment') ? 'Apartment' : 'Property');
+  const bedroomLabel = property?.specs?.bedrooms ? `${property.specs.bedrooms} BHK ` : '';
+  const titleIncludesTransaction = /\bfor\s+(sale|rent|lease)\b/i.test(property?.title || '');
+  const titleIncludesCity = Boolean(
+    property?.location?.city &&
+      property.title?.toLowerCase().includes(property.location.city.toLowerCase())
+  );
+  const coverImage = property?.images?.find((img) => img.isCover) || property?.images?.[0];
+  const propertyCanonicalUrl = `https://coxoraestate.com/properties/${encodeURIComponent(slug)}`;
+  const propertyDescription = property
+    ? `${property.title}${titleIncludesTransaction ? '' : ` ${transactionLabel}`}${
+        propertyLocation && !titleIncludesCity ? ` in ${propertyLocation}` : ''
+      }. ${property.description || ''}`
+    : 'View verified property details, specifications, photos and enquiry options from Coxora Estate.';
+
+  usePageSEO({
+    title: property
+      ? `${bedroomLabel}${propertyType} ${transactionLabel}${
+          seoLocation ? ` in ${seoLocation}` : ''
+        } | Coxora Estate`
+      : 'Property Listing | Coxora Estate',
+    description: propertyDescription.replace(/\s+/g, ' ').slice(0, 157).trimEnd(),
+    path: `/properties/${encodeURIComponent(slug)}`,
+    robots: property ? 'index,follow' : 'noindex,follow',
+    ogType: 'article',
+    image: coverImage?.url,
+    imageAlt: coverImage?.alt || property?.title || 'Coxora Estate property',
+    schema: property
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://coxoraestate.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Properties',
+              item: 'https://coxoraestate.com/properties',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: property.title,
+              item: propertyCanonicalUrl,
+            },
+          ],
+        }
+      : undefined,
   });
 
   useEffect(() => {
@@ -345,6 +429,7 @@ export default function PropertyDetailsPage() {
           <img
             src={sortedImages[0].url}
             alt={sortedImages[0].alt}
+            onError={handleMediaError}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -369,6 +454,7 @@ export default function PropertyDetailsPage() {
                 src={img.thumb}
                 alt={img.alt}
                 loading="lazy"
+                onError={handleMediaError}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
               {isLastPreview && (
@@ -396,7 +482,13 @@ export default function PropertyDetailsPage() {
                 idx === activeImg ? 'border-gold' : 'border-transparent opacity-80 hover:opacity-100'
               }`}
             >
-              <img src={img.thumb} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+              <img
+                src={img.thumb}
+                alt={img.alt}
+                loading="lazy"
+                onError={handleMediaError}
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>
@@ -667,6 +759,7 @@ export default function PropertyDetailsPage() {
           <img
             src={sortedImages[activeImg].url}
             alt={sortedImages[activeImg].alt}
+            onError={handleMediaError}
             className="max-h-[78vh] max-w-full rounded-xl object-contain"
           />
 
@@ -689,7 +782,12 @@ export default function PropertyDetailsPage() {
                   idx === activeImg ? 'border-gold' : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={img.thumb} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={img.thumb}
+                  alt=""
+                  onError={handleMediaError}
+                  className="h-full w-full object-cover"
+                />
               </button>
             ))}
           </div>

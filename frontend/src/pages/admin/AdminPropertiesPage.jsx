@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { adminApi, API_BASE_URL } from '../../services/api';
-import { formatINR, getCoverImage, getApiError } from '../../utils/formatters';
+import { formatINR, getCoverImage, getApiError, handleMediaError } from '../../utils/formatters';
 import { PageLoader, StatusBadge, Modal, ConfirmModal } from '../../components/common/UI';
 
 export default function AdminPropertiesPage({ mode = 'all', title = 'All Properties' }) {
@@ -165,7 +165,12 @@ export default function AdminPropertiesPage({ mode = 'all', title = 'All Propert
                 <tr key={p._id} className="hover:bg-ivory/50">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <img src={getCoverImage(p)} alt="" className="h-12 w-16 rounded-lg object-cover" />
+                      <img
+                        src={getCoverImage(p)}
+                        alt=""
+                        onError={handleMediaError}
+                        className="h-12 w-16 rounded-lg object-cover"
+                      />
                       <div className="min-w-0">
                         <p className="max-w-[240px] truncate font-semibold text-charcoal">{p.title}</p>
                         <p className="text-[11px] text-charcoal-muted">
