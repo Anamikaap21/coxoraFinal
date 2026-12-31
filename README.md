@@ -93,5 +93,6 @@ npm run build
 - **Admin Auth**: `POST /api/auth/admin/login`, `POST /api/auth/admin/logout`, `POST /api/auth/admin/refresh`, `GET /api/auth/admin/me`
 - **Users**: `GET/PATCH /api/users/profile`, `GET /api/users/verification-status`, `POST /api/users/apply-owner`, `POST /api/users/resubmit-documents`, `GET /api/users/notifications`
 - **Properties**: `GET /api/properties`, `GET /api/properties/featured`, `GET /api/properties/search`, `GET /api/properties/my-listings`, `GET /api/properties/:slug`, `POST /api/properties`, `PATCH /api/properties/:id`, `POST /api/properties/:id/resubmit`, `DELETE /api/properties/:id`
+- **SEO Sitemap**: `GET /api/sitemap.xml` dynamically lists public static pages and approved, published property detail URLs. `frontend/public/robots.txt` points crawlers to this endpoint.
 - **Engagement**: `POST /api/enquiries`, `GET /api/enquiries/my-enquiries`, `POST /api/site-visits`, `GET /api/site-visits/my-visits`, `GET/POST/DELETE /api/favourites`
 - **Admin**: `/api/admin/dashboard`, `/api/admin/users`, `/api/admin/owner-verifications`, `/api/admin/properties`, `/api/admin/enquiries`, `/api/admin/enquiries/export/csv`, `/api/admin/site-visits`, `/api/admin/categories`, `/api/admin/locations`, `/api/admin/banners`, `/api/admin/testimonials`, `/api/admin/content`, `/api/admin/notifications`, `/api/admin/audit-logs`, `/api/admin/settings`

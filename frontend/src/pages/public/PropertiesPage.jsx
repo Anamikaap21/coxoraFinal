@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Search, SlidersHorizontal, LayoutGrid, List, X, Building2 } from 'lucide-react';
 import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import { usePageSEO } from '../../components/common/SEOHead';
 import PropertyCard from '../../components/properties/PropertyCard';
 import { SkeletonCard, EmptyState } from '../../components/common/UI';
 import { AMENITIES_OPTIONS } from '../../utils/formatters';
@@ -21,7 +22,7 @@ export default function PropertiesPage({ defaultPurpose = '', pageTitle = '' }) 
   const [filters, setFilters] = useState({
     purpose: searchParams.get('purpose') || defaultPurpose || '',
     category: searchParams.get('category') || '',
-    city: searchParams.get('city') || '',
+    city: searchParams.get('city') || (defaultPurpose ? 'Noida' : ''),
     state: searchParams.get('state') || '',
     locality: searchParams.get('locality') || '',
     q: searchParams.get('q') || '',
@@ -133,7 +134,7 @@ export default function PropertiesPage({ defaultPurpose = '', pageTitle = '' }) 
     setFilters({
       purpose: defaultPurpose || '',
       category: '',
-      city: '',
+      city: defaultPurpose ? 'Noida' : '',
       state: '',
       locality: '',
       q: '',
@@ -153,13 +154,43 @@ export default function PropertiesPage({ defaultPurpose = '', pageTitle = '' }) 
     });
   };
 
-  const heading =
-    pageTitle ||
-    (filters.purpose === 'For Sale'
-      ? 'Properties for Sale'
-      : filters.purpose === 'For Rent'
-      ? 'Properties for Rent'
-      : 'Explore All Properties');
+  const city = filters.city || 'Noida';
+  const heading = defaultPurpose
+    ? `${pageTitle || (defaultPurpose === 'For Sale' ? 'Properties for Sale' : 'Properties for Rent')} in ${city}`
+    : filters.city
+    ? `Properties in ${filters.city}`
+    : 'Explore All Properties';
+  const canonicalPath = defaultPurpose === 'For Sale'
+    ? '/buy'
+    : defaultPurpose === 'For Rent'
+    ? '/rent'
+    : '/properties';
+  const indexableFilters = [...searchParams.entries()].every(([key, value]) => {
+    if (key === 'sort') return true;
+    if (key === 'page') return value === '1';
+    if (defaultPurpose && key === 'purpose') return value === defaultPurpose;
+    if (defaultPurpose && key === 'city') return value.toLowerCase() === 'noida';
+    return false;
+  });
+  const seoTitle = defaultPurpose === 'For Sale'
+    ? `Property for Sale in ${city} | Coxora Estate`
+    : defaultPurpose === 'For Rent'
+    ? `Property for Rent in ${city} | Coxora Estate`
+    : 'Browse Homes, Flats & Property Listings | Coxora Estate';
+  const pageIntro = defaultPurpose
+    ? `Use the filters to find properties ${defaultPurpose.toLowerCase()} in ${city}. Review photos, specifications, pricing and availability on each listing.`
+    : 'Browse current property listings with Coxora Estate. Filter by city, category, budget and property features to compare options.';
+
+  usePageSEO({
+    title: seoTitle,
+    description: defaultPurpose === 'For Rent'
+      ? `Browse homes, flats and commercial property for rent in ${city}. Compare verified-owner listings and enquire with Coxora Estate.`
+      : defaultPurpose === 'For Sale'
+      ? `Explore homes, flats, plots and commercial property for sale in ${city}. Compare verified-owner listings and enquire with Coxora Estate.`
+      : 'Browse homes, flats, plots and commercial property listings. Filter by location, property type and budget, compare details, and enquire with Coxora Estate.',
+    path: canonicalPath,
+    robots: meta.total > 0 && indexableFilters ? 'index,follow' : 'noindex,follow',
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -257,6 +288,10 @@ export default function PropertiesPage({ defaultPurpose = '', pageTitle = '' }) 
           </button>
         </div>
       </div>
+
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-charcoal-muted">
+        {pageIntro}
+      </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[290px_1fr]">
         {/* Sidebar Filters */}

@@ -15,9 +15,27 @@ import {
 } from 'lucide-react';
 import { publicApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
+import { usePageSEO } from '../../components/common/SEOHead';
 import PropertyCard from '../../components/properties/PropertyCard';
 import { SkeletonCard } from '../../components/common/UI';
-import { getCoverImage } from '../../utils/formatters';
+import { getCoverImage, handleMediaError } from '../../utils/formatters';
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Coxora Estate',
+      url: 'https://coxoraestate.com/',
+      logo: 'https://coxoraestate.com/assets/logo/coxora-estate-header.png',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Coxora Estate',
+      url: 'https://coxoraestate.com/',
+    },
+  ],
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -27,6 +45,14 @@ const fadeUp = {
 export default function HomePage() {
   const { categories, locations } = useSite();
   const navigate = useNavigate();
+
+  usePageSEO({
+    title: 'Homes, Flats, Plots for Sale & Rent | Coxora Estate',
+    description:
+      'Explore homes, flats, plots and commercial property for sale or rent. Compare listing details and connect with verified owners through Coxora Estate.',
+    path: '/',
+    schema: homeSchema,
+  });
 
   const [featured, setFeatured] = useState([]);
   const [latest, setLatest] = useState([]);
@@ -158,6 +184,7 @@ export default function HomePage() {
                 <img
                   src={heroPrimaryImg}
                   alt={heroPrimary?.title || 'Coxora Estate Residence'}
+                  onError={handleMediaError}
                   className="h-[340px] w-full object-cover sm:h-[430px] lg:h-[470px]"
                 />
                 {heroPrimary && (
@@ -187,6 +214,7 @@ export default function HomePage() {
                   <img
                     src={heroSecondaryImg}
                     alt={heroSecondary.title}
+                    onError={handleMediaError}
                     className="h-28 w-full object-cover"
                   />
                   <p className="truncate px-2.5 py-1.5 text-[11px] font-semibold text-charcoal">
@@ -406,6 +434,7 @@ export default function HomePage() {
                     src={loc.image || heroPrimaryImg}
                     alt={loc.city}
                     loading="lazy"
+                    onError={handleMediaError}
                     className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent" />

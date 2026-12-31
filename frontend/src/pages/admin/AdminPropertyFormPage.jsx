@@ -4,7 +4,12 @@ import { Star, ArrowLeft, ArrowRight, Trash2, Plus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { adminApi } from '../../services/api';
 import { useSite } from '../../context/SiteContext';
-import { AMENITIES_OPTIONS, getApiError, resolveMediaUrl } from '../../utils/formatters';
+import {
+  AMENITIES_OPTIONS,
+  getApiError,
+  resolveMediaUrl,
+  handleMediaError,
+} from '../../utils/formatters';
 import { PageLoader } from '../../components/common/UI';
 
 export default function AdminPropertyFormPage() {
@@ -331,6 +336,7 @@ export default function AdminPropertyFormPage() {
                     <img
                       src={resolveMediaUrl(img.thumbnailUrl || img.url)}
                       alt={img.alt || ''}
+                      onError={handleMediaError}
                       className="h-24 w-full object-cover"
                     />
                     <div className="flex items-center justify-between gap-1 p-1.5 text-[10px]">

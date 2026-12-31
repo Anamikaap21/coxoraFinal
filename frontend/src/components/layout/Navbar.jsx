@@ -14,7 +14,6 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import BrandLogo from '../common/BrandLogo';
 import { useAuth } from '../../context/AuthContext';
 
 const navItems = [
@@ -71,7 +70,7 @@ export default function Navbar() {
     <>
       <header
         style={{
-          backgroundColor: '#FFFCF5',
+          backgroundColor: '#FEFAF1',
           borderBottom: '1px solid #B68A42',
           boxShadow: scrolled
             ? '0 8px 28px rgba(41, 37, 32, 0.16)'
@@ -85,13 +84,17 @@ export default function Navbar() {
             to="/"
             onClick={() => setMobileOpen(false)}
             aria-label="Coxora Estate Home"
-            className="flex shrink-0 items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFCF5]"
+            className="flex shrink-0 items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#FEFAF1]"
           >
-            <BrandLogo className="h-[68px] w-[70px] sm:h-[76px] sm:w-[78px] lg:h-[84px] lg:w-[86px]" />
+            <img
+              src="/assets/logo/coxora-estate-header.png"
+              alt="Coxora Estate"
+              className="h-[76px] w-[90px] object-contain sm:h-[82px] sm:w-[102px] lg:h-[90px] lg:w-[124px]"
+            />
           </Link>
 
           {/* Center: High-Contrast Navigation Links */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <nav className="hidden items-center gap-6 lg:flex lg:-translate-x-1 xl:-translate-x-2 xl:gap-8">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
                 {item.label}

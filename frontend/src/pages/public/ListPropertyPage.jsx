@@ -7,12 +7,21 @@ import { useAuth } from '../../context/AuthContext';
 import { useSite } from '../../context/SiteContext';
 import { AMENITIES_OPTIONS, getApiError } from '../../utils/formatters';
 import { PageLoader, StatusBadge } from '../../components/common/UI';
+import { usePageSEO } from '../../components/common/SEOHead';
 
 export default function ListPropertyPage({ editMode = false }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, loading, isAuthenticated, isVerifiedOwner } = useAuth();
   const { categories } = useSite();
+
+  usePageSEO({
+    title: 'List Property in Noida | Coxora Estate',
+    description:
+      'List your home, flat, plot or commercial property in Noida with Coxora Estate. Submit property details for owner verification and moderated listing.',
+    path: editMode && id ? `/my-listings/${encodeURIComponent(id)}/edit` : '/list-property',
+    robots: editMode ? 'noindex,follow' : 'index,follow',
+  });
 
   const [form, setForm] = useState({
     title: '',
@@ -104,8 +113,13 @@ export default function ListPropertyPage({ editMode = false }) {
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h1 className="font-serif text-3xl font-bold text-charcoal">List Your Property</h1>
         <p className="mt-3 text-sm text-charcoal-muted">
-          Please log in or register as a property owner to submit listings on Coxora Estate.
+          List a home, flat, plot or commercial property with Coxora Estate. Property owners complete verification, submit listing details for review, and can publish once approved.
         </p>
+        <ol className="mx-auto mt-5 max-w-sm space-y-2 text-left text-sm text-charcoal-muted">
+          <li><span className="font-semibold text-charcoal">1.</span> Register and apply for property owner verification.</li>
+          <li><span className="font-semibold text-charcoal">2.</span> Add the property location, specifications and photos.</li>
+          <li><span className="font-semibold text-charcoal">3.</span> Submit the listing for Coxora Estate review.</li>
+        </ol>
         <div className="mt-6 flex justify-center gap-3">
           <Link to="/login" state={{ from: '/list-property' }} className="btn-gold">Sign In</Link>
           <Link to="/register-owner" className="btn-outline-gold">Register as Owner</Link>

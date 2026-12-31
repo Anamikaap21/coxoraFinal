@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Heart, MapPin, BedDouble, Maximize2, BadgeCheck, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
-import { formatINR, getCoverImage } from '../../utils/formatters';
+import { formatINR, getCoverImage, handleMediaError } from '../../utils/formatters';
 
 export default function PropertyCard({ property, view = 'grid', onEnquire }) {
   const { favouriteIds, toggleFavourite } = useAuth();
@@ -40,6 +40,7 @@ export default function PropertyCard({ property, view = 'grid', onEnquire }) {
         src={getCoverImage(property)}
         alt={property.title}
         loading="lazy"
+        onError={handleMediaError}
         className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent" />

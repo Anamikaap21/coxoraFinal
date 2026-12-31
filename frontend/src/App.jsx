@@ -1,5 +1,5 @@
-import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
@@ -8,6 +8,65 @@ import PublicLayout from './layouts/PublicLayout';
 import AdminLayout from './layouts/AdminLayout';
 import { ProtectedPublicRoute, ProtectedAdminRoute } from './routes/ProtectedRoutes';
 import { PageLoader } from './components/common/UI';
+
+function SearchVisibilityPolicy() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const privatePrefixes = [
+      '/admin',
+      '/profile',
+      '/saved-properties',
+      '/my-enquiries',
+      '/my-site-visits',
+      '/my-listings',
+      '/verification-status',
+    ];
+    const privatePaths = [
+      '/login',
+      '/register',
+      '/register-owner',
+      '/forgot-password',
+      '/reset-password',
+      '/unauthorized',
+    ];
+    const shouldHideFromSearch =
+      privatePaths.includes(pathname) ||
+      privatePrefixes.some((prefix) => pathname.startsWith(prefix));
+
+    if (shouldHideFromSearch) {
+      const privatePageName = pathname.startsWith('/admin')
+        ? 'Admin Portal'
+        : pathname === '/login'
+        ? 'Sign In'
+        : pathname === '/register' || pathname === '/register-owner'
+        ? 'Create Account'
+        : pathname === '/forgot-password' || pathname === '/reset-password'
+        ? 'Password Recovery'
+        : 'My Account';
+      const canonicalUrl = new URL(pathname, 'https://coxoraestate.com').toString();
+
+      let robots = document.head.querySelector('meta[name="robots"]');
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.name = 'robots';
+        document.head.appendChild(robots);
+      }
+      robots.content = 'noindex,follow';
+      document.title = `${privatePageName} | Coxora Estate`;
+
+      let canonical = document.head.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = canonicalUrl;
+    }
+  }, [pathname]);
+
+  return null;
+}
 
 // Public Pages
 const HomePage = lazy(() => import('./pages/public/HomePage'));
@@ -63,6 +122,7 @@ import {
 export default function App() {
   return (
     <BrowserRouter>
+      <SearchVisibilityPolicy />
       <SiteProvider>
         <AuthProvider>
           <AdminAuthProvider>

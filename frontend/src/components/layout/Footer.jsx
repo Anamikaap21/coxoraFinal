@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Phone, Clock } from 'lucide-react';
-import BrandLogo from '../common/BrandLogo';
 import WhatsAppIcon from '../common/WhatsAppIcon';
 import { useSite } from '../../context/SiteContext';
 import { OFFICIAL_CONTACTS, WORKING_HOURS, AVAILABILITY_MESSAGE } from '../../config/contact';
@@ -16,7 +15,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link to="/" className="inline-block">
-              <BrandLogo className="w-[116px] h-auto" onDark />
+              <img
+                src="/assets/logo/coxora-estate-footer.png"
+                alt="Coxora Estate"
+                className="block h-auto w-[140px] select-none object-contain mix-blend-lighten"
+              />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#C4BCAE]">
               {footer.tagline || 'Curated Luxury Residences, Plots & Commercial Investments.'}
